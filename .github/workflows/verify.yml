@@ -1,0 +1,44 @@
+name: Check simple prime divisors and the exponent sum
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  theorem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Build both finite proofs and the analytic argument
+        run: |
+          lake --no-ansi --no-cache --wfail build SixFinite
+          lake --no-ansi --no-cache --wfail build FifthFinite
+          lake --no-ansi --no-cache --wfail build
+      - name: Check final declarations
+        run: lake env lean PowerNeighbours.lean
+
+      - name: Reproduce generated certificates
+        run: |
+          python3 -B SixFinite/products.py
+          python3 -B SixFinite/certificates.py
+          python3 -B FifthFinite/products.py
+          python3 -B FifthFinite/certificates.py
+      - name: Build the additional mixed cases of Gao in small batches
+        run: python3 -B verification/gao.py
+      - name: Check both orders and the exponent sum
+        run: lake env lean FullSum.lean

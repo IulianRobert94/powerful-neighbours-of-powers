@@ -1,0 +1,33 @@
+SixFinite
+Copyright 2026 Iulian Robert Andrei for the new contributions.
+
+This directory uses and adapts Project 04 by Mingze Gao, version 1.0.0,
+commit 4043c44cd9357a55945f36d2ea1b0632eda022e5. The adaptations generalize
+the certified prime range, enumeration, finite filters and block equations.
+The original project's attribution follows for the incorporated sources.
+
+Project 04 — Consecutive Higher-Powerful Integers in Lean 4
+Copyright 2026 Mingze Gao for the Project 04 contributions.
+https://doi.org/10.5281/zenodo.25419016
+
+The Brocard directory contains ten unmodified Lean modules from
+An Unconditional Solution of the Even Double Factorial Brocard–Ramanujan
+Equation in Lean 4 (Project 01), copyright 2026 Mingze Gao.
+https://doi.org/10.5281/zenodo.25406526
+https://github.com/JonahGao786/even-double-factorial-brocard/tree/d4f1a9bcb0059457bd0ee12afd6d9407f303c763
+
+The OAI directory contains 815 unmodified Lean source files from
+the lean/OAI directory of OpenAI's math repository, revision
+d8a83e95f2784780115951f4e26343f0de305676.
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+Of these, 806 are also present in Project 01. Nine additional cyclic
+modules are used by Project 04. Existing source notices are retained.
+
+Project 04 adapts the build, integrity, audit and replay tools of
+Project 01 and the orientation setup from Brocard/Geometry.lean.
+Project 01's tools in turn adapt patterns from the ErdosWoods and Sol850
+Lean projects. Those two projects are not Lean dependencies.
+
+The included source is distributed under the Apache License, Version 2.0.
+LICENSE is the upstream lean/LICENSE. Lean, Mathlib and the other Lake
+dependencies are external, with pins in lean-toolchain and lake-manifest.json.

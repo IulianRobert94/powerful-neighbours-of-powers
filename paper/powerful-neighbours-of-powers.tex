@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=21mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Simple prime divisors of neighbours of perfect powers},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Simple prime divisors and powers}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{2pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\divi}{div}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Jac}{Jac}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ol}{\overline}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Simple prime divisors of neighbours\\of perfect powers\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+
+\newcommand{\jet}{\mathcal D}
+\newcommand{\vd}{\nu}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\kone}{\mathbb I}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/#1.lean}{{\small\texttt{#2}}}}
+
+\noindent\textbf{Abstract.}
+For all integers $x\ge2$ and $r\ge5$, each of $x^r-1$ and
+$x^r+1$ has a prime divisor of multiplicity one. More generally
+no positive six-full integer has a positive powerful neighbour.
+In combination with a theorem of Gao, this shows that consecutive
+powerful integers have minimum prime exponents of sum at most
+seven. We use the same map $U\mapsto 4U^2(1-U^2)$ twice,
+changing the local estimates for the fifth power. The two
+finite proofs certify $1{,}107{,}962$ six-full candidates and
+$29{,}060$ auxiliary indices, respectively. All stated exclusions
+and the order-sum result are proved in Lean~4.
+
+\section{Results}
+
+A positive integer is $k$-full if every prime divisor has exponent at
+least $k$. The case $k=2$ is called powerful. The unit counts as
+$k$-full for every $k$. A prime divisor is \emph{simple} if its
+exponent is one.
+
+\begin{theorem}\label{all}
+Let $x\ge2$ and $r\ge5$ be integers. Each of the two integers
+\[
+                        x^r-1,\qquad x^r+1
+\]
+has a simple prime divisor.
+\end{theorem}
+
+For $r\ge6$ the conclusion also follows under a weaker condition on
+the factorization. The exponents in the central integer need not
+have a common divisor greater than one.
+
+\begin{theorem}\label{computed}
+If $A$ is six-full and $B$ is powerful, then $|A-B|\ne 1$.
+\end{theorem}
+
+\begin{corollary}\label{sum}
+Let $a,b\ge 2$ be integers with $a+b\ge 8$. No positive $a$-full
+integer is followed by a $b$-full integer.
+\end{corollary}
+\begin{proof}
+For $a,b\ge3$ this is Gao's theorem \cite{G}. Otherwise one order
+is two and the other is at least six. Apply Theorem~\ref{computed}
+in the appropriate order.
+\end{proof}
+
+Equivalently, if $n,n+1$ are powerful, there are primes $p\mid n$,
+$q\mid n+1$ with $\ord_p(n)+\ord_q(n+1)\le7$. Indeed $n=1$
+is impossible since $2$ is not powerful. Take the least exponent on
+each side and use Corollary~\ref{sum}. Conversely, such primes
+preclude a pair of the indicated orders. The restriction on both
+orders is necessary, as $127,128$ have minimum exponents one and
+seven.
+
+\begin{corollary}\label{powers}
+Let $t$ be $k$-full and $r\ge1$, with $kr\ge6$. Each positive
+integer among $t^r-1,t^r+1$ has a prime divisor of exponent one.
+This includes the cube of any powerful integer and every power
+of exponent at least six.
+\end{corollary}
+\begin{proof}
+The integer $t^r$ is $kr$-full. Theorem~\ref{computed} applies.
+\end{proof}
+
+\begin{corollary}\label{two}
+For positive $n$, $2^n-1$ is powerful exactly when $n=1$, and
+$2^n+1$ is powerful exactly when $n=3$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{all} leaves $1\le n\le4$. The two lists are
+$1,3,7,15$ and $3,5,9,17$.
+\end{proof}
+This gives the exponential cases of Erd\H os problem 936
+\cite{E936}. The finiteness statements have prior proofs
+\cite{Le}. For the precise exceptions see also
+\cite{Kum,SP}, under the hypotheses there.
+
+Erd\H os problem 366 \cite{E} asks for a powerful $n$ followed by
+a cube-full $n+1$. The reverse order admits at least $8,9$ and
+$12167,12168$. Theorem~\ref{computed} treats the two orders with
+the higher threshold of six. The original $(2,3)$ question
+is left open here.
+
+\subsection{Argument and precedents}
+
+Our starting point is the cyclic height inequality proved in the
+Lean development of Beal's conjecture \cite{O}, in the form
+used by Gao \cite{G}. The decisive choice here is a degree-four
+map with \emph{two} simple points above the six-full value and
+two double points above the powerful value. At the latter points,
+exponent two already suffices to control the derivative. The
+remaining double point above the six-full value accounts for
+the threshold six. This gives the following analytic reduction.
+
+\begin{theorem}\label{main}
+If $A$ is six-full, $B$ is powerful and $|A-B|=1$, then
+\[
+        A<2^{102},\qquad A<2^{89}\quad\text{if }2\mid A .
+\]
+\end{theorem}
+
+Theorem~\ref{main} could be combined with the search reported by
+Jain \cite{Jain}, since $2^{102}<10^{31}$ and neither $8$ nor
+$12167$ is six-full. Instead, \Sref{sieve} proves exactly the
+finite assertion needed in Lean. No outside enumeration enters
+the proof. Other manuscripts \cite{DeL,J,An,P} give stronger conclusions
+using spectral inputs different from the one invoked below.
+Pham \cite[Theorem 1.4]{Ph} treats more general $(2,q,r)$-full sums
+with $6\le q\le r$ under explicit hypotheses. We make
+no claim of priority for an implication of those conclusions.
+
+For the fifth power we first treat arbitrary five-full integers.
+The loss at the prime two requires a separate estimate when its
+exponent is exactly five.
+
+\begin{theorem}\label{fifthbound}
+If $A$ is five-full, $B$ is powerful and $|A-B|=1$, then
+\[
+                        A<188743680^5.
+\]
+\end{theorem}
+
+In \Sref{fifth} we prove Theorem~\ref{fifthbound} and
+use the special structure of a fifth power to complete
+Theorem~\ref{all}. Theorem~\ref{fifthbound} by itself does not
+exclude general five-full $A$.
+
+For coprime integers $a>b\ge1$, Pineda Montoya
+\cite[Theorem B and \S3]{SP} proves that $a^r\pm b^r$ each have
+a simple prime divisor for $r\ge11$. He also verifies the range
+$r\ge5$, $a^r\le 2^{105}$ and gives further results under additional
+hypotheses. See also Pham \cite{Cyc}. Theorem~\ref{all} treats
+$b=1$ for every exponent from five, with no upper bound.
+
+\section{The imported inequality}\label{comparison}
+
+Fix $q=13/4$ and the hexagonal shape with a primitive cube
+root of unity. Let $\nu=\nu_p$ be normalized by $\nu(p)=1$
+and put $\nu(0)=+\infty$, $\eta=\kone_{p=3}/2$.
+As in \src{Jets}{Jet}, an approximate derivation is a function
+$\jet:\overline{\Q}_p\to\C_p$ satisfying
+\begin{align*}
+ \nu(\jet(x+y)-\jet x-\jet y)&\ge\min(\nu x,\nu y),\\
+ \nu(\jet(xy)-x\jet y-y\jet x)&\ge\nu x+\nu y.
+\end{align*}
+Every local derivative estimate must hold for all such
+functions. Set
+\[
+ g_+=\sqrt q\,(3/4)^{1/8},\qquad
+ g_-=\sqrt q\,12^{-1/8},\]
+\[
+ f_s(c)=\frac{2}{q-1}\big(g_s\sqrt{c^2-1}-c\big),\quad
+ F=f_++f_-\quad(c\ge1).
+\]
+Throughout, the subscript $s$ denotes the sign $+1$ or $-1$.
+We use two sufficient tests for local gains $d$ at a nonzero
+input $U$. Both follow directly from
+\src{Cyclic/Local}{Shape.Local} and
+\src{Cyclic/Cover}{Shape.weightLog}.
+\begin{enumerate}
+\item If $\nu U=v$ and $\nu(\jet U)\ge v-D$ with $D\ge0$,
+the \texttt{inactive} test permits
+\[
+             d=-\eta+\min(0,-D+|v|/3).
+\]
+\item Suppose $\nu(U-s)\ge t$, $\nu(\jet(U-s))\ge t-1$,
+$t>3\eta$, and $c=t-\eta-2v_s\ge1$ with $v_+=\eta$, $v_-=0$.
+The \texttt{active} test permits
+\[
+             d=2v_s+f_s(c).
+\]
+Use the short flag at $+1$, the long flag at $-1$, and the
+two score parameters $c,c-1$. Their product in the square
+root of the score is $(c-1)(c+1)$.
+\end{enumerate}
+
+We recall the specialization of
+\src{Cyclic/Global}{Global Shape.Local} that we need. This
+is obtained by \src{Cyclic/Bridge}{global\_of\_spectral}
+from \src{SpectralBound/Inequality}{Spectral.inequality}
+and \src{Cyclic/LocalEstimate}{localBridge}, as in
+\src{Main}{Beal.conjecture}. It is also
+\href{https://github.com/JonahGao786/consecutive-higher-powerful-integers/blob/4043c44cd9357a55945f36d2ea1b0632eda022e5/Brocard/Large.lean}{\texttt{Brocard.spectral\_input}}
+in Gao's development.
+
+Take four algebraic numbers $U_i$ lying in a Galois-stable
+and inversion-stable set of at most eight elements, all
+different from $0,1,-1$. Suppose $H\ge9$ and
+\[
+   \log(1+|U_i|^{2/3})\le H
+\]
+at all complex embeddings. For each prime $p$ and each
+embedding into $\overline{\Q}_p$ suppose there are local
+gains $d_i$ as above with
+\[
+  \frac14\sum_{i=1}^{4}\left(d_i+\tfrac23\min(0,\nu U_i)\right)
+       \ge G_p
+\]
+for fixed finitely supported $G_p$. Then
+\begin{equation}\label{global}
+ \sum_p G_p\log p\le
+ H+\frac12\log3+\max(0,\log12+\mathcal B(q)),
+\end{equation}
+where
+\[
+ \mathcal B(q)=2\log q+
+   2\left(\frac{q}{q-1}\log q-\log(q-1)\right)-4.83.
+\]
+Indeed, use the four homogeneous representatives $(U_i,1)$.
+The pad term $\frac23\min(0,\nu U_i)$ is nonpositive, so the
+cap is zero. The envelope contributes $3\cdot8/2=12$.
+
+\section{Four roots}\label{four}
+
+For Theorem~\ref{main}, suppose that $A$ violates its asserted bound.
+In either case $A\ge2^{89}$. Set $Y=A$ if $B=A-1$
+and $Y=-A$ otherwise, so $|1-Y|=B$. Use the four roots $U$ of
+\begin{equation}\label{eq}
+                4U^2(1-U^2)=Y.
+\end{equation}
+For $S=U^2$, $W=2S-1$ we have
+\begin{equation}\label{quad}
+           S(1-S)=Y/4,\qquad W^2=1-Y.
+\end{equation}
+The two values of $W$ are distinct. Their corresponding values of
+$S$ are nonzero and different from one. The two square
+roots of each give the four distinct $U$. These roots and their
+inverses give the required envelope.
+
+At any complex embedding let $t=|U|$. Since $A>8$ we have $t>1$. From
+$A\le4t^2(1+t^2)$, one has $t\ge(A/8)^{1/4}>2^{21}$.
+The identity $4t^4|1-U^{-2}|=A$ shows that
+\[
+  \log(1+t^{2/3})=\tfrac16\log(A/4)
+      -\tfrac16\log|1-U^{-2}|+\log(1+t^{-2/3})
+      \le H:=\tfrac16\log(A/4)+0.0001.
+\]
+We used $|\log|1+z||\le2|z|$ for $|z|\le1/2$ and
+$2^{-14}+2^{-42}/3<0.0001$.
+Clearly $H>9$.
+
+\section{Local estimates}\label{local}
+
+Write $m=\nu A$, $n=\nu B$. At most one is positive,
+$m>0$ implies $m\ge6$ and $n>0$ implies $n\ge2$. Put
+\[
+                         j=0.9046 .
+\]
+For brevity $E_b$ denotes an unspecified quantity of valuation
+at least $b$. The rules in \Sref{comparison} imply
+$\jet(0)=0$, $\jet(1)=E_0$, $\jet(-x)=-\jet x+E_{\nu x}$,
+and $\jet(h)=E_0$ for every rational integer $h$. By induction
+and by extracting a power of $p$ from $h\ne0$,
+\begin{equation}\label{integer}
+ \jet(x^d)=dx^{d-1}\jet x+E_{d\nu x}\quad(d\ge1),\qquad
+ \nu(\jet h)\ge\nu h-\kone_{p\mid h}.
+\end{equation}
+
+\subsection{Odd primes coprime to A}
+
+Both values of $S$ are units by \eqref{quad}.
+We have $\nu W=n/2$ and $\nu(\jet W)\ge0$.
+Indeed, when $n=0$, the equation for $W^2$ gives this directly.
+When $n\ge2$, it gives
+$\nu(\jet W)\ge n-1-n/2\ge0$. Since $2$ is a unit the
+relations $W=2S-1$ and $S=U^2$ yield
+$\nu(\jet S),\nu(\jet U)\ge0$. Each root allows gain $-\eta$
+and zero pad. This is where the powerful hypothesis on $B$
+is used.
+
+\subsection{Odd primes dividing A}
+
+One value of $S$ has valuation $m$ and the other satisfies
+$\nu(S-1)=m$. This follows from $S_1+S_2=1$ and
+$S_1S_2=Y/4$. For either $S$, write $Z=S$ or $1-S$ so
+that $\nu Z=m$. Then
+\[
+      Z(1-Z)=Y/4,\qquad \nu(\jet Z)\ge m-1.
+\]
+For the latter bound, multiply the first equation by four.
+The left derivative is $4(1-2Z)\jet Z+E_m$, with unit
+coefficient, and $\nu(\jet Y)\ge m-1$.
+
+For the two roots with $\nu S=m$, we have $\nu U=m/2$
+and $\nu(\jet U)\ge m/2-1$. As $m/2\ge3$, the inactive
+test gives $-\eta$ at each.
+
+For $\nu(S-1)=m$, one of the two opposite roots is close to
+$+1$ and the other to $-1$. More precisely $\nu(U-s)=m$
+at the corresponding sign. Writing $X=U-s$ gives
+\[
+ S-1=X^2+2sX,\qquad
+ \jet(S-1)=2U\jet X+E_m,
+\]
+hence $\nu(\jet X)\ge m-1$. For $p\ne3$ the active gains sum
+to $F(m)$. For $p=3$ they sum to
+\[
+                         F_3(m):=1+f_+(m-3/2)+f_-(m-1/2).
+\]
+All four pad terms vanish. The inequalities in
+\Sref{numbers} will give a mean gain of at least
+$jm/4-\eta$.
+
+\subsection{The prime two when A is odd}
+
+Here $n\ge2$, $\nu W=n/2\ge1$ and $\nu S=-1$.
+Differentiating $W^2=1-Y$ gives $\nu(\jet W)\ge n/2-2\ge-1$.
+The relation $2S=1+W$ gives
+\[
+   2\jet S+S\jet2+E_0=\jet W+E_0,
+\]
+so $\nu(\jet S)\ge-2$. Finally $\nu U=-1/2$ and
+$\jet S=2U\jet U+E_{-1}$ imply $\nu(\jet U)\ge-5/2$.
+Use $D=2$ in the inactive test. The gain is $-11/6$, and
+the pad is $-1/3$. Every root therefore contributes $-13/6$.
+
+\subsection{The prime two when A is even}
+
+Now $m\ge6$. As for odd primes dividing $A$, one $S$ has
+valuation $m-2$ and the other has $\nu(S-1)=m-2$. With
+$Z=S$ or $1-S$ of valuation $m-2$, one has
+$\nu(\jet Z)\ge m-3$ since $Y/4$ is an integer and
+$1-2Z$ is a unit. The pad is always zero.
+
+When $\nu S=m-2$, the two roots have $\nu U=(m-2)/2$,
+$\nu(\jet U)\ge\nu U-2$. Thus each permits the inactive gain
+\[
+          -\max(0,2-(m-2)/6)\ \ge\ -4/3.
+\]
+When $\nu(S-1)=m-2$, the two valuations of $U\pm1$ have
+sum $m-2\ge4$ and minimum one since the arguments differ
+by two. Each sign $s$ occurs once with $a=\nu(U-s)=m-3$.
+For $X=U-s$ the equation $S-1=X^2+2sX$ gives
+\[
+          \jet(S-1)=2U\jet X+E_a .
+\]
+The term $X\jet(2s)$ is included in $E_a$.
+This yields $\nu(\jet X)\ge m-4$. Consequently the two
+active gains sum to $F(m-3)$.
+
+\section{Combining the estimates}\label{numbers}
+
+We need only lower bounds at three fixed arguments and a
+common slope. For $c\ge1$ and $d\ge0$,
+\[
+ f_s(c+d)-f_s(c)\ge\frac{2(g_s-1)}{q-1}\,d
+\]
+since $\sqrt{(c+d)^2-1}\ge\sqrt{c^2-1}+d$. Thus $F$ and
+$F_3$ increase at a rate at least
+$2(g_++g_--2)/(q-1)>0.9426>j$ on the intervals used.
+The bounds $g_+>1.739099$ and $g_->1.321429$ follow on taking
+eighth powers. They give by squaring
+\[
+           F(6)>5.4278,\qquad
+           F_3(6)>5.2461,\qquad
+           F(3)>2.3613.
+\]
+It follows for every $m\ge6$ that
+\begin{equation}\label{num}
+  F(m)\ge jm,\qquad F_3(m)\ge jm-0.182,\qquad
+  F(m-3)\ge jm-3.067.
+\end{equation}
+
+In particular the sum of the four gains at $p=3$ if $3\mid A$
+is at least $jm-1.182>jm-2$. If $A$ is even the sum at
+$p=2$ is at least $jm-3.067-8/3>jm-4\cdot1.434$. For use
+in \eqref{global} all local estimates thus give
+\[
+        G_p=\frac j4\nu_p(A)-
+           e_2\kone_{p=2}-\tfrac12\kone_{p=3},\qquad
+        e_2=
+        \begin{cases}
+           1.434 &\text{if }A\text{ is even},\\
+           13/6  &\text{if }A\text{ is odd}.
+        \end{cases}
+\]
+They hold at every required embedding, since the four images form
+the complete set of roots of \eqref{eq} in the target field.
+Combining with the bound for $H$ gives
+\begin{equation}\label{last}
+  \left(\frac{0.9046}{4}-\frac16\right)\log A
+    \le 0.0001-\frac16\log4+\log12+
+      \mathcal B(13/4)+\log3+e_2\log2.
+\end{equation}
+The coefficient of $\log3$ outside $\log12$ is exactly one,
+half from the local loss and half from the global constant.
+The right side is below $4.166$ for odd $A$ and below $3.659$
+for even $A$. At the respective thresholds $2^{102}$ and
+$2^{89}$ the left side exceeds $4.205$ and $3.669$. This proves
+Theorem \ref{main}. For the arithmetic it suffices to use
+\[
+  0.693147<\log2<0.693148,\; 1.098612<\log3<1.098613,
+  \; -0.68955<\mathcal B(13/4)<-0.68954 .
+\]
+They follow by summing $2\sum_{k=0}^{40}z^{2k+1}/(2k+1)$ for
+$z=(x-1)/(x+1)$, with positive tail at most
+$2z^{83}/(83(1-z^2))$ for each $x>1$ used above.
+
+\section{A finite proof in both orders}\label{sieve}
+
+All ranges, products, divisibility tests and final sums in this
+section are checked inside Lean. Rejection by any filter must be
+proved sound. It does not have to recognize every possible way
+in which a neighbour fails to be powerful.
+
+\subsection{Exhaustion of the six-full side}
+
+The candidates are generated in order of increasing prime divisors.
+At a node with partial product $a$, either stop, multiply by another
+copy of the last prime, or introduce a strictly larger prime $p$ with
+the factor $p^6$. A stop counts the partial product exactly once.
+Discard values above the bound. Every candidate has a unique path
+by unique factorization. The first appearance of each prime accounts
+for six copies, and the remaining copies are added one at a time.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+$A$ & Initial state & Upper bound, excluded & Count\\
+\midrule
+Even & $2^6$, with further copies allowed & $2^{89}$ & $497{,}052$\\
+Odd & $1$, with new primes starting at $3$ & $2^{102}$ & $610{,}910$\\
+\midrule
+Total & & & $1{,}107{,}962$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It suffices to visit primes below $2^{17}$, since
+$(2^{17})^6=2^{102}$. The sum lemmas from Gao's project are
+specialized to these two starting states. The odd branch
+includes the unit.
+
+\subsection{Necessary tests for the powerful side}
+
+For $M\in\{2^8,2^{16},2^{20}\}$ write $P_M=\prod_{p<M}p$,
+over primes. Consider either neighbour $b=A\pm1$ and discard
+$b=0$. Under the assumption that $b$ is powerful, set
+\[
+  d=\gcd(b,P_M),\qquad R_M=\frac{b}{\gcd(b,d^{103})}.
+\]
+Then $d^2\mid b$. Also $b\le2^{102}$, so $R_M$ removes every
+power of every prime less than $M$. The remainder is powerful
+and all of its prime factors exceed $M$.
+
+\begin{lemma}
+If a powerful positive integer $R\le M^5$ has all prime factors
+greater than $M\ge1$, it is a square or a cube.
+\end{lemma}
+\begin{proof}
+If all exponents are even, $R$ is a square. Otherwise a prime
+has odd exponent at least three. A further prime divisor, or
+an exponent at least five at the first prime, would make
+$R>M^5$. Thus $R$ is the cube of that prime.
+\end{proof}
+
+After a quick test of divisibility by $d^2$ with $M=2^8$, use
+$M=2^{16}$. When $R_M\le2^{80}$, the lemma applies immediately.
+Otherwise switch to $M=2^{20}$. For even $A$ the bound
+$b\le2^{89}$ suffices. For odd $A$ the neighbour $b$ is even,
+hence divisible by four under the powerful hypothesis. Thus in
+this last test $R_M\le 2^{102}/4=2^{100}=M^5$ in either case.
+
+The residue checks use only necessary conditions. For instance
+if $R=x^j$ and $\ell$ is a prime with $j\mid\ell-1$, then
+$\ell\mid R$ or $R^{(\ell-1)/j}\equiv1\pmod\ell$. The exact
+tests and certificates for the products of primes appear in
+\texttt{SixFinite/Residues.lean} and
+\texttt{SixFinite/Products.lean}. In particular, a test that
+fails to reject a nonsquare is harmless.
+
+\subsection{Certification of the zero count}
+
+Let $h(A)$ equal one if either positive neighbour survives and
+zero otherwise. The proof sums $1+2^{32}h(A)$ over each branch.
+The two certified sums are precisely the two counts in the table.
+Each is below $2^{32}$. Thus no summand has $h(A)=1$, and the
+two counts are also the exact cardinalities. The kernel checks
+blocks of equalities by reduction, after which abstract identities
+assemble the sums. The Python generators only propose Lean
+statements. Neither their correctness nor their output is an
+assumption of the theorem.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{computed}]
+Theorem~\ref{main} places $A$ in one of the two branches. A
+positive powerful neighbour would imply $h(A)=1$, contradicting
+the certified zero count.
+\end{proof}
+
+\section{Five-full integers and fifth powers}\label{fifth}
+
+Retain $Y$ from \Sref{four} and assume $A\ge188743680^5$.
+The valuation calculations in \Sref{local} apply for $m\ge5$
+when $p\mid A$, up to the evaluation of the gains. In particular
+at $p=2$ the two valuations of $U\pm1$ at the roots near the two
+signs have sum $m-2\ge3$, so are unequal and have minimum one.
+The contact order $m-3$ is only two at $m=5$. This is the reason
+for using two choices of shape.
+
+\subsection{The two shapes in one notation}
+
+Write $\delta=\kone_{p=2}$ and $\gamma=\kone_{p=3}$.
+For $l=2,3$ use the square and hexagonal shapes, respectively.
+In the following table $g_s$ is the coefficient of the active
+score, $\alpha_s$ its content term, $\lambda$ the determinant
+valuation, $w$ the wild correction and $\Delta$ the global
+additive constant.
+\[
+\begin{array}{c|cc|cc|ccc}
+l &g_+/\sqrt q&g_-/\sqrt q &\alpha_+&\alpha_-&
+  \lambda&w&\Delta\\ \hline
+2&1&2^{-1/4}&\delta&\delta/2&\delta&\delta&\log2\\
+3&(3/4)^{1/8}&12^{-1/8}&\gamma/2&0&\gamma/2&\gamma&(\log3)/2
+\end{array}
+\]
+The following are again the two tests from
+\src{Cyclic/Local}{Shape.Local}, now allowing the full choice
+of parameters. At $\nu U=v$, $\nu(\jet U)\ge v-D$, $D\ge0$, use
+\[
+        d=\min(-\lambda,\lambda-w-D+|v|/l).
+\]
+At $\nu(U-s)\ge t$, $\nu(\jet(U-s))\ge t-1$ with
+$\lambda<t-w$, put $h=t-w+\lambda-2\alpha_s$. For
+$0\le z\le c\le h$ and $z\le h-1$ one may take
+\[
+ d=2\alpha_s+\frac{2}{q-1}\big(g_s\sqrt{z(2c-z)}-c\big).
+\]
+For $z=\theta c$ this is $2\alpha_s+cR_s(\theta)$ with
+\[
+ R_s(\theta)=\frac{2}{q-1}\big(g_s\sqrt{\theta(2-\theta)}-1\big).
+\]
+Include the pad $(2/l)\min(0,v)$ in each contribution. Equation
+\eqref{global} holds with $\Delta$ replacing $(\log3)/2$,
+$4l$ replacing $12$, and the archimedean expression
+$\log(1+|U|^{2/l})$. As in \Sref{four}, use
+\[
+               H=(\log A-\log4)/(2l)+0.0001.
+\]
+For $|U|>2^{21}$ the error is at most
+$2^{-14}+2^{-42}/2<0.0001$ in either shape.
+
+\subsection{The square shape away from dyadic order five}
+
+Set $l=2$, $q=63/25$ and $j=1.13590$. We claim that
+\[
+                 G_p=jm/4-\tfrac94\delta
+\]
+is available. If $p\nmid A$, take $v=-\delta/2$, $D=2\delta$.
+The inactive gain is $-7\delta/4$ and the pad is $-\delta/2$.
+
+Now suppose $m\ge5$. At the dyadic prime we then have $m\ge6$.
+For the two roots near zero, $v=(m-2\delta)/2$, $D=1+\delta$,
+so each contributes at least $-\delta$. For the two roots near
+the signs take
+\[
+            t=m-3\delta,\qquad c=m-6\delta,\qquad z=4c/5 .
+\]
+When $\delta=0$, $h=m$, so $z\le h-1$. When $\delta=1$, the
+two depths are $m-5,m-4$, so $c\le h-1$ for both. The
+rates satisfy
+\[
+           R_+(4/5)>0.73076,\qquad R_-(4/5)>0.40514.
+\]
+The two contributions sum to at least $3\delta+j(m-6\delta)$.
+Together with the other two this is at least $jm-9\delta$,
+as required.
+
+\subsection{The hexagonal shape at dyadic order five}
+
+Use $l=3$, $q=339/100$ and $j=0.822537$. We take
+\[
+             G_p=jm/4-1.48237\delta-\gamma/2.
+\]
+For odd $p\nmid A$ the argument of \Sref{local} is unchanged.
+For odd $p\mid A$ each root near zero contributes at least
+$-\gamma/2-1/6$ since $m/6\ge5/6$. Use $t=m$ at the other
+two roots, with
+\[
+   c_+=m-15\gamma/8,\qquad c_-=m-5\gamma/8,\qquad z_s=4c_s/5 .
+\]
+The depths are $m-3\gamma/2,m-\gamma/2$. In either case
+$h-z_s=m/5\ge1$. The rates satisfy
+\[
+           R_+(4/5)>0.619477,\qquad R_-(4/5)>0.269727 .
+\]
+Including the content terms the two contributions sum to at
+least $0.889204m-\gamma$. This suffices since
+$(0.889204-j)m\ge1/3$.
+
+At two the roots near zero have $v=3/2$, $D=2$ and contribute
+at least $-3/2$ each. The two others allow $t=c=2$, $z=1$.
+Now
+\[
+          R_+(1/2)>0.450377,\qquad R_-(1/2)>0.141238 .
+\]
+Thus the total is at least $-3+1.183230\ge5j-4\cdot1.48237$.
+All the strict rate comparisons follow by clearing positive
+denominators and raising positive quantities to the eighth power.
+
+\subsection{The contradiction}
+
+In either case write $G_p=jm/4-e_2\delta-e_3\gamma$. The
+height comparison gives
+\[
+ \left(\frac{j}{4}-\frac1{2l}\right)\log A
+ \le 0.0001-\frac{\log4}{2l}+\Delta+
+    \max(0,\log(4l)+\mathcal B(q))+e_2\log2+e_3\log3 .
+\]
+Here are outward bounds, using $188743680=(45/32)2^{27}$.
+\[
+\begin{array}{c|cc|cc}
+ (l,q)& e_2&e_3&\text{left side above}&\text{right side below}\\\hline
+ (2,2.52)&9/4&0&3.2371&3.2315\\
+ (3,3.39)&1.48237&1/2&3.7128&3.7125
+\end{array}
+\]
+They can be checked by the series in \Sref{numbers}, writing
+$\log(4l)=2\log2+\log l$. This proves Theorem~\ref{fifthbound}.
+
+\subsection{The finite reduction for exact fifth powers}
+
+Suppose now that $B=x^5+\varepsilon$ is positive powerful for
+$x\ge1$ and $\varepsilon\in\{1,-1\}$. By Theorem~\ref{fifthbound},
+$x<188743680$. We use the slightly larger limit
+$L=189500000$. Put $N=x+\varepsilon$. Then $1\le N\le L$
+and the binomial theorem gives
+\[
+                   B\equiv5N\pmod{N^2}.
+\]
+Thus $N\mid B$. For a prime $p\ne5$ occurring once in $N$,
+the congruence would give $\nu_p B=1$. Hence $N=u$ or $N=5u$
+for a powerful $u\le L$. In the second case we only need
+to remove a single occurrence of $5$ when it has exponent one.
+
+For a signed test form
+\[
+              C=B/\gcd(B,(5N)^{138}).
+\]
+Indeed $B\le NL^4<2^{138}$, by summing the geometric quotient
+for the minus sign and using $(x^5+1)/(x+1)\le x^4$ for the
+plus sign. For the minus sign the needed estimate is
+$x^4+x^3+x^2+x+1\le(x+1)^4\le L^4$.
+Thus $C\le L^4<2^{110}$ is powerful and coprime to $5N$.
+Every prime $p\mid C$ is $1$ modulo ten, since $-\varepsilon x$
+has order exactly five modulo $p$.
+
+The proof enumerates the $29{,}060$ powerful $u\le L$ using
+the recursion of \Sref{sieve} with initial exponent two. It
+tries the two possible indices $N$ and both signs, retaining
+only positive bases and $N\le L$. This may include a few tests
+outside the required range, which is harmless. It checks $C$
+by the same necessary tests as in \Sref{sieve}. For a long
+remainder it suffices to take the product of the $90{,}957$
+primes $p\equiv1\bmod 10$ below $5242880$, since
+$2^{110}\le5242880^5$. The certified tally is $29{,}060$
+with zero hits.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{all}]
+The preceding test proves the result when $r=5$.
+For $r\ge6$ apply Corollary~\ref{powers} with $k=1$.
+\end{proof}
+
+\section{Verification and scope}\label{verify}
+
+The Lean proof uses the same polynomial and bounds. In
+\texttt{SixBound}, the signed integer in \eqref{eq} is called
+$X$, and its complement $1-X$ is called $Y$. The proof uses
+scaled lower bounds on the scores at contact orders three,
+four and six. This avoids separate numerical evaluations for
+all higher orders.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Lean declaration\\
+\midrule
+Theorem~\ref{all}, both signs & \texttt{PowerNeighbours.plus\_minus}\\
+Theorem~\ref{fifthbound} & \texttt{FifthBound.both}\\
+Index tally & \texttt{FifthFinite.certificate}\\
+Fifth powers & \texttt{FifthPower.no\_pair}\\
+Theorem~\ref{main}, both orders & \texttt{SixBound.both}\\
+Two finite sums & \texttt{SixFinite.certificate}\\
+Finite exclusion & \texttt{SixFinite.exclude}\\
+Theorem~\ref{computed} & \texttt{SixFull.no\_pair}\\
+Corollary~\ref{powers} & \texttt{SixFull.simple\_prime\_of\_power}\\
+Corollary~\ref{sum} & \texttt{SixFull.no\_consecutive\_of\_sum}\\
+Two prime exponents & \texttt{SixFull.two\_exponents}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main target imports Gao's libraries for the cyclic estimate
+and finite sums. The file \texttt{FullSum.lean} additionally
+imports his full classification in orders at least three. The
+only axioms in the final exclusion are propositional
+extensionality, classical choice and quotient soundness.
+The complete source, checks and fixed dependencies are at
+\href{https://github.com/IulianRobert94/powerful-neighbours-of-powers}{the project repository}.
+
+\clearpage
+\subsection*{Comparison with earlier work}
+The order-sum result in Gao \cite{G} treats all pairs with
+$a,b\ge 3$ and $a+b\ge 8$. In particular it excludes $(3,5)$
+and $(4,4)$. Here the additional endpoint is $(2,6)$ in both
+orders. Gao's prime products, decomposition of finite sums and
+local estimates provide the starting point for the formalization.
+We change the covering map, use two bounds at the prime two,
+and certify the test for the powerful neighbour up to the
+resulting thresholds.
+
+The much stronger two-sided classification in \cite{J,P}, if one
+takes the stated inputs there, already implies Theorems~\ref{all} and~\ref{computed}.
+Indeed, the only possible cube-full values would be $8$ and
+$12167=23^3$. Neither is five-full.
+The present proof can be checked without assuming that
+classification or the independent-orders comparison it uses.
+A further reduction of the sum threshold to seven would require
+both $(2,5)$ and $(3,4)$, in both orientations. We have no such
+assertion here.
+
+\section*{Acknowledgements}
+The author acknowledges the public Lean developments by OpenAI
+and Mingze Gao. OpenAI Codex assisted with research, proof
+development, implementation, verification and writing.
+
+\begin{thebibliography}{99}\raggedright\small
+
+\bibitem{G} M. Gao.
+\href{https://doi.org/10.5281/zenodo.25419016}{Consecutive
+higher-powerful integers in Lean 4}, version 1.0.0, December 2026.
+See the
+\href{https://github.com/JonahGao786/consecutive-higher-powerful-integers/tree/4043c44cd9357a55945f36d2ea1b0632eda022e5}{Lean sources}
+and the accompanying proof guide.
+
+\bibitem{E} T. F. Bloom, \emph{Erd\H os Problems},
+\href{https://www.erdosproblems.com/366}{Problem 366}.
+
+\bibitem{DeL} T. DeLise.
+\href{https://hexagonmath.org/2612.03010v1}{A conditional negative answer
+to Erd\H os problem 366}, Hexagon 2612.03010,
+\S8, December 2026.
+
+\bibitem{J} justin.
+\href{https://hexagonmath.org/pdf/2612.02830v1}{Explicit gaps
+between cube-full and powerful integers}, Hexagon 2612.02830,
+Theorem 1 and Corollary 2, December 2026.
+
+\bibitem{An} X. An.
+\href{https://github.com/dawncx0825/JSP000302-Erdos366}{A weighted
+three-frequency bound for a cube-full successor of a powerful integer},
+JSP-000302, December 2026.
+
+\bibitem{Jain} B. Jain.
+\href{https://doi.org/10.5281/zenodo.25139770}{Cube-full numbers
+with a powerful neighbour up to $10^{31}$}, Theorem 1.1,
+December 2026.
+
+\bibitem{P} S. Pineda Montoya.
+\href{https://hexagonmath.org/pdf/2612.06748v1}{Spectral gaps and
+powerful neighbours}, Hexagon 2612.06748, \S3.1, December 2026.
+
+\bibitem{Ph} M. K. Pham.
+\href{https://hexagonmath.org/pdf/2612.03212v2}{Free fibres:
+Dihedral and Platonic covers in the spectral height method},
+Hexagon 2612.03212, version 2, December 2026.
+
+\bibitem{E936} T. F. Bloom, \emph{Erd\H os Problems},
+\href{https://www.erdosproblems.com/936}{Problem 936}.
+
+\bibitem{Le} H. Le.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000095}{Powerful numbers adjacent to powers of two and factorials},
+Lean development, December 2026. See also M. Guillabert,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000038}{Erd\H os problem 936, four variants}.
+
+\bibitem{Kum} M. K. Pham.
+\href{https://hexagonmath.org/pdf/2612.03202v1}{Spectral height
+bounds for Kummer shifts: Brocard's problem, Erd\H os problems
+936 and 977, and powerful neighbours}, Hexagon 2612.03202,
+December 2026.
+
+\bibitem{Cyc} M. K. Pham.
+\href{https://hexagonmath.org/pdf/2612.04746v1}{Strong Zsigmondy
+bounds for powerful cyclotomic values and powerful binary forms},
+Hexagon 2612.04746, Theorems 1.1 and 1.2, December 2026.
+
+\bibitem{SP} S. Pineda Montoya.
+\href{https://hexagonmath.org/pdf/2612.03045v2}{Simple prime divisors
+of power sums, binary recurrences and consecutive products},
+Hexagon 2612.03045, version 2, December 2026.
+See also the \href{https://doi.org/10.5281/zenodo.25386476}{formalization of Theorem B(b)}.
+
+\bibitem{O} OpenAI.
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}{Beal formalization}
+and \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md}{scope of the formalization},
+revision \texttt{d8a83e95}, December 2026.
+
+\end{thebibliography}
+\end{document}

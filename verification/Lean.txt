@@ -1,0 +1,102 @@
+26 December 2026. Local verification of the signed power and order-sum results.
+Dependency: https://github.com/JonahGao786/consecutive-higher-powerful-integers/tree/4043c44cd9357a55945f36d2ea1b0632eda022e5
+
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+lake --no-cache --no-ansi --wfail build SixBound FifthBound
+Build completed successfully (5112 jobs).
+
+lake --no-cache --no-ansi --wfail build SixFinite and FifthFinite, separately
+Build completed successfully (2383 jobs).
+Build completed successfully (2355 jobs).
+
+lake --no-cache --no-ansi --wfail build
+Build completed successfully (5175 jobs).
+
+Gao shared dependency, built separately with the pinned revision
+✔ [5185/5186] Built HigherPowerfulFive (1.2s)
+Build completed successfully (5186 jobs).
+
+lake env lean PowerNeighbours.lean
+PowerNeighbours.plus_minus {x r : ℕ} (hx : 1 < x) (hr : 5 ≤ r) :
+  (∃ p, Nat.Prime p ∧ p ∣ x ^ r - 1 ∧ (x ^ r - 1).factorization p = 1) ∧
+    ∃ p, Nat.Prime p ∧ p ∣ x ^ r + 1 ∧ (x ^ r + 1).factorization p = 1
+PowerNeighbours.Catalogue.two_pow_add_one {n : ℕ} (hn : 0 < n) : PowerNeighbours.Catalogue.Powerful (2 ^ n + 1) ↔ n = 3
+PowerNeighbours.Catalogue.two_pow_sub_one {n : ℕ} (hn : 0 < n) : PowerNeighbours.Catalogue.Powerful (2 ^ n - 1) ↔ n = 1
+'PowerNeighbours.simple_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.plus_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.Catalogue.two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.Catalogue.two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.Catalogue.erdos_936_two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerNeighbours.Catalogue.erdos_936_two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean FullSum.lean
+SixFull.no_consecutive_of_sum {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h : 8 ≤ a + b) :
+  ¬∃ n, 1 ≤ n ∧ IsKFull a n ∧ IsKFull b (n + 1)
+SixFull.two_exponents {n : ℕ} (hn : 0 < n) (f : IsKFull 2 n) (g : IsKFull 2 (n + 1)) :
+  ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p ∣ n ∧ q ∣ n + 1 ∧ n.factorization p + (n + 1).factorization q ≤ 7
+'no_consecutive_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.no_consecutive_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.two_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean SixBound.lean
+'SixBound.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixBound.even_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixBound.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean FifthBound.lean
+'SharedLift.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthBound.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthBound.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthBound.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean SixFinite.lean
+'SixFinite.certificate' depends on axioms: [propext]
+'SixFinite.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean FifthFinite.lean
+'FifthFinite.total' depends on axioms: [propext]
+'FifthFinite.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthFinite.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean SixFull.lean
+SixFull.no_pair : ¬∃ a b, 0 < a ∧ 0 < b ∧ (a + 1 = b ∨ b + 1 = a) ∧ IsKFull 6 a ∧ IsKFull 2 b
+SixFull.simple_prime_of_power {t k r b : ℕ} (ht : 0 < t) (hb : 0 < b) (near : t ^ r + 1 = b ∨ b + 1 = t ^ r)
+  (full : IsKFull k t) (high : 6 ≤ k * r) : ∃ p, Nat.Prime p ∧ p ∣ b ∧ b.factorization p = 1
+'SixFull.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.simple_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.simple_prime_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.powerful_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.Catalogue.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.Catalogue.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFull.Catalogue.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean FifthPower.lean
+FifthPower.no_pair : ¬∃ x b, 0 < x ∧ 0 < b ∧ (x ^ 5 + 1 = b ∨ b + 1 = x ^ 5) ∧ IsKFull 2 b
+FifthPower.simple_prime {x b : ℕ} (hx : 0 < x) (hb : 0 < b) (near : x ^ 5 + 1 = b ∨ b + 1 = x ^ 5) :
+  ∃ p, Nat.Prime p ∧ p ∣ b ∧ b.factorization p = 1
+'FifthPower.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower.simple_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate checks, not hypotheses of the proof
+
+python3 -B verification/independent.py
+82025 primes below 2^20
+even 497052 no survivors
+odd 610910 no survivors
+python3 -B verification/independent5.py
+Primes congruent to 1 mod 10 below 5242880 = 90957
+Powerful indices: 29060
+Signed tests with possible repetitions: 83871
+Tests at successive levels: [83871, 27129, 15628]
+Survivors: 0
+
+LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v PowerNeighbours
+replaying PowerNeighbours with --fresh
+Exit code 0 on 26 December 2026 at 12:54:41 UTC.

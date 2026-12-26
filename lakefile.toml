@@ -1,0 +1,35 @@
+name = "PowerNeighbours"
+version = "1.0.0"
+defaultTargets = ["PowerNeighbours"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "higherpowerful"
+git = "https://github.com/JonahGao786/consecutive-higher-powerful-integers.git"
+rev = "4043c44cd9357a55945f36d2ea1b0632eda022e5"
+
+[[lean_lib]]
+name = "SharedLift"
+
+[[lean_lib]]
+name = "SixBound"
+
+[[lean_lib]]
+name = "SixFinite"
+
+[[lean_lib]]
+name = "SixFull"
+
+[[lean_lib]]
+name = "FifthBound"
+
+[[lean_lib]]
+name = "FifthFinite"
+
+[[lean_lib]]
+name = "FifthPower"
+
+[[lean_lib]]
+name = "PowerNeighbours"
